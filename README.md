@@ -3,16 +3,15 @@
 **EN — Primary-care nursing support platform (Brazil).** Web app that helps nurses in
 Brazilian primary care (Atenção Primária à Saúde) with child-health (puericultura)
 consultations and Family Health Strategy (ESF) protocols. Origin: a 2023 master's
-dissertation at Universidade Franciscana (UFN); live site linked below. Status: public
-archive of that project — last repository update recorded in January 2026, not under
-active development here. Run locally: `npm install && npm run dev` (Node.js 18+,
+dissertation at Universidade Franciscana (UFN); live site linked below. Status: maintained in its UFN institutional context
+(last commit before this README refresh: November 2026); development happens around
+the live UFN deployment, not as a general-purpose open-source product. Run locally: `npm install && npm run dev` (Node.js 18+,
 Vite/React). License: the README below states MIT, but there is no `LICENSE` file in
 the repository and `package.json` says ISC — treat reuse rights as unconfirmed until
 the project owners clarify.
 
 **PT — Plataforma de apoio à enfermagem na Atenção Primária** (puericultura e
-protocolos da ESF), originada em dissertação de mestrado da UFN (2023). Status:
-arquivo público do projeto, sem desenvolvimento ativo neste repositório. Detalhes abaixo.
+protocolos da ESF), originada em dissertação de mestrado da UFN (2023). Status: mantido no contexto institucional da UFN. Detalhes abaixo.
 
 ---
 
