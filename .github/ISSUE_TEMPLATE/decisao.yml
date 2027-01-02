@@ -1,0 +1,44 @@
+name: Decisão
+description: Decisão a registrar com alternativas e consequência
+title: "decision: "
+labels: ["tipo:decision"]
+body:
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Situação, restrições e prazo real (se houver; não inventar data).
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Opções com prós/contras e custo de cada uma.
+    validations:
+      required: true
+  - type: textarea
+    id: decisao
+    attributes:
+      label: Decisão e consequência
+      description: Preencher ao decidir; a issue fecha com a decisão escrita aqui.
+  - type: input
+    id: linear
+    attributes:
+      label: Issue no Linear (ORY-xxx)
+      description: Link ou identificador ORY-xxx. Sem Linear ainda? Deixe vazio e a triage cria/vincula.
+      placeholder: ORY-123
+  - type: dropdown
+    id: produto
+    attributes:
+      label: Produto
+      options: [vortex, atendebem, meu-prontuario, raioxcar, oryumtech, inovaction, visitecacapava, corporate, growth]
+    validations:
+      required: true
+  - type: checkboxes
+    id: sensibilidade
+    attributes:
+      label: Sensibilidade
+      options:
+        - label: Não incluí segredo nem dado pessoal/de saúde/financeiro/jurídico (screenshots só com dado de demonstração).
+          required: true

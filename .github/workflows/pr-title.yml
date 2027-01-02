@@ -1,0 +1,24 @@
+name: Titulo do PR (Conventional Commits)
+on:
+  pull_request:
+    types: [opened, edited, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: pr-title-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  titulo:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validar formato tipo(escopo): descricao
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: |
+          if echo "$TITULO" | grep -qE '^(feat|fix|perf|refactor|docs|style|test|build|ci|chore|ux)(\([a-z0-9._/-]+\))?!?: .+'; then
+            echo "titulo ok: $TITULO"
+          else
+            echo "::error::titulo fora do padrao Conventional Commits: $TITULO"; exit 1
+          fi

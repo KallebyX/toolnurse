@@ -1,0 +1,39 @@
+name: Task
+description: Trabalho técnico/operacional sem feature nova
+title: "task: "
+labels: ["tipo:task"]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que precisa ser feito e por quê.
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critérios de aceite (prova)
+      description: Como provar que terminou (CI, teste, relatório, conferência).
+    validations:
+      required: true
+  - type: input
+    id: linear
+    attributes:
+      label: Issue no Linear (ORY-xxx)
+      description: Link ou identificador ORY-xxx. Sem Linear ainda? Deixe vazio e a triage cria/vincula.
+      placeholder: ORY-123
+  - type: dropdown
+    id: produto
+    attributes:
+      label: Produto
+      options: [vortex, atendebem, meu-prontuario, raioxcar, oryumtech, inovaction, visitecacapava, corporate, growth]
+    validations:
+      required: true
+  - type: checkboxes
+    id: sensibilidade
+    attributes:
+      label: Sensibilidade
+      options:
+        - label: Não incluí segredo nem dado pessoal/de saúde/financeiro/jurídico (screenshots só com dado de demonstração).
+          required: true

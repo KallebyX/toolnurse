@@ -1,0 +1,10 @@
+# Blank issues desabilitadas de propósito: toda issue nasce com tipo (label
+# tipo:*), critério de aceite/prova e checagem de sensibilidade. Issue sem tipo
+# quebra a taxonomia, o sync com o Linear (ORY-xxx) e a fila de triage.
+# Exceção (ex.: relato de segurança) entra pelo link abaixo / canal direto com o
+# mantenedor, nunca com segredo ou dado sensível no corpo da issue.
+blank_issues_enabled: false
+contact_links:
+  - name: Metodologia Oryum
+    url: https://github.com/Oryum-Tech/.github/blob/main/METODOLOGIA.md
+    about: Fluxo, tipos, prioridade, bloqueio, PR draft-até-prova e o que nunca vai ao GitHub.
