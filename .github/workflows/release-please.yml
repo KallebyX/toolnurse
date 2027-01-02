@@ -1,0 +1,20 @@
+name: Release (release-please)
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

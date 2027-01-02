@@ -1,0 +1,46 @@
+name: Bug
+description: Comportamento incorreto reproduzível
+title: "bug: "
+labels: ["tipo:bug"]
+body:
+  - type: textarea
+    id: comportamento
+    attributes:
+      label: O que acontece x o que deveria acontecer
+      description: Comportamento observado e comportamento esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducao
+    attributes:
+      label: Reprodução (prova)
+      description: Passos exatos, ambiente/versão/aparelho e evidência (log ou screenshot sem dado sensível). Sem reprodução, volta para Triage.
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critério de aceite
+      description: Como vamos provar que corrigiu (teste, cenário no aparelho, métrica).
+    validations:
+      required: true
+  - type: input
+    id: linear
+    attributes:
+      label: Issue no Linear (ORY-xxx)
+      description: Link ou identificador ORY-xxx. Sem Linear ainda? Deixe vazio e a triage cria/vincula.
+      placeholder: ORY-123
+  - type: dropdown
+    id: produto
+    attributes:
+      label: Produto
+      options: [vortex, atendebem, meu-prontuario, raioxcar, oryumtech, inovaction, visitecacapava, corporate, growth]
+    validations:
+      required: true
+  - type: checkboxes
+    id: sensibilidade
+    attributes:
+      label: Sensibilidade
+      options:
+        - label: Não incluí segredo nem dado pessoal/de saúde/financeiro/jurídico (screenshots só com dado de demonstração).
+          required: true

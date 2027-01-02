@@ -1,0 +1,40 @@
+name: CI leve (checagens estaticas)
+on:
+  pull_request:
+    paths-ignore: ['**/*.md', 'docs/**']
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**']
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checar:
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: JSON de config valido
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          erros = []
+          for p in pathlib.Path('.').rglob('*.json'):
+              if 'node_modules' in p.parts or '.git' in p.parts:
+                  continue
+              try:
+                  json.loads(p.read_text(encoding='utf-8'))
+              except Exception as e:
+                  erros.append(f'{p}: {e}')
+          print('\n'.join(erros) if erros else 'JSON ok')
+          sys.exit(1 if erros else 0)
+          PY
+      - name: Sem segredo obvio versionado
+        run: |
+          if git grep -nE '(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{30,})' -- . ':!*.md' ; then
+            echo '::error::possivel segredo versionado'; exit 1
+          fi
+          echo ok
